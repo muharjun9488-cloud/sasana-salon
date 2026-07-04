@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SASANA — Salon &amp; Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B1A2F;
+    --ink-soft:#3E2A42;
+    --ivory:#F7F1E8;
+    --ivory-dim:#EFE7D8;
+    --brass:#B98B4E;
+    --brass-dark:#8C6836;
+    --rose:#D8A7A0;
+    --sage:#8A9A85;
+    --charcoal:#3A3A3A;
+    --white:#FFFFFF;
+    --danger:#B4564A;
+    --font-display:'Fraunces', serif;
+    --font-body:'Manrope', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    background:var(--ivory);
+    color:var(--charcoal);
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; font-weight:600; color:var(--ink);}
+  p{line-height:1.6;}
+  button{font-family:var(--font-body); cursor:pointer;}
+  .mono{font-family:var(--font-mono);}
+
+  /* ===== Layout shell ===== */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:var(--ivory);
+    border-bottom:1px solid rgba(43,26,47,0.12);
+  }
+  .header-inner{
+    max-width:1180px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .brand{display:flex; align-items:baseline; gap:10px;}
+  .brand-mark{
+    font-family:var(--font-display); font-size:24px; font-weight:600; letter-spacing:0.04em;
+    color:var(--ink);
+  }
+  .brand-tag{font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--brass-dark);}
+  nav.tabs{display:flex; gap:2px; flex-wrap:wrap;}
+  nav.tabs button{
+    background:none; border:none; padding:10px 14px;
+    font-size:13.5px; color:var(--ink-soft); font-weight:600;
+    border-bottom:2px solid transparent;
+    letter-spacing:0.01em;
+  }
+  nav.tabs button:hover{color:var(--brass-dark);}
+  nav.tabs button.active{color:var(--ink); border-bottom-color:var(--brass);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--ink); padding:8px 12px; font-weight:700;}
+
+  main{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .page{display:none; padding:56px 0;}
+  .page.active{display:block;}
+  section+section{border-top:1px solid rgba(43,26,47,0.10); margin-top:8px; padding-top:48px;}
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--brass-dark); margin-bottom:10px; display:block;
+  }
+  .section-head{max-width:640px; margin-bottom:36px;}
+  .section-head h2{font-size:clamp(26px,3vw,36px); margin-bottom:10px;}
+  .section-head p{color:var(--ink-soft); opacity:0.85;}
+
+  /* ===== Hero (ledger split) ===== */
+  .hero{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+    padding:56px 0 40px;
+  }
+  .hero h1{font-size:clamp(34px,4.6vw,54px); line-height:1.08; letter-spacing:-0.01em;}
+  .hero h1 em{font-style:italic; color:var(--brass-dark);}
+  .hero p.lede{margin-top:18px; font-size:16.5px; color:var(--ink-soft); max-width:460px;}
+  .hero-ctas{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:var(--radius); font-weight:700; font-size:14px;
+    border:1px solid var(--ink); letter-spacing:0.01em; text-decoration:none;
+  }
+  .btn-primary{background:var(--ink); color:var(--ivory);}
+  .btn-primary:hover{background:var(--ink-soft);}
+  .btn-outline{background:transparent; color:var(--ink); border-color:var(--ink);}
+  .btn-outline:hover{background:rgba(43,26,47,0.06);}
+  .btn-gold{background:var(--brass); border-color:var(--brass); color:var(--white);}
+  .btn-gold:hover{background:var(--brass-dark); border-color:var(--brass-dark);}
+  .btn:disabled{opacity:0.4; cursor:not-allowed;}
+  .btn-sm{padding:9px 14px; font-size:12.5px;}
+  .btn-block{width:100%; justify-content:center;}
+  .hero-stats{display:flex; gap:26px; margin-top:32px;}
+  .hero-stats div{border-left:2px solid var(--brass); padding-left:12px;}
+  .hero-stats .num{font-family:var(--font-display); font-size:26px; color:var(--ink);}
+  .hero-stats .lbl{font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.08em;}
+
+  /* Ticket stub — signature element */
+  .ticket{
+    background:var(--white); border:1px solid rgba(43,26,47,0.16);
+    border-radius:6px; position:relative; padding:26px 24px; box-shadow:0 18px 40px -22px rgba(43,26,47,0.35);
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; width:22px; height:22px; background:var(--ivory);
+    border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{left:-11px;}
+  .ticket::after{right:-11px;}
+  .ticket .tk-row{display:flex; justify-content:space-between; align-items:baseline;}
+  .ticket .tk-label{font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft);}
+  .ticket .tk-brand{font-family:var(--font-display); font-size:15px; color:var(--brass-dark);}
+  .ticket .tk-divider{border-top:1px dashed rgba(43,26,47,0.25); margin:16px 0;}
+  .ticket .tk-num{font-family:var(--font-mono); font-size:44px; color:var(--ink); letter-spacing:0.02em;}
+  .ticket .tk-sub{font-size:12.5px; color:var(--ink-soft); margin-top:4px;}
+  .ticket .tk-status{
+    display:inline-block; margin-top:14px; padding:5px 10px; font-size:11px; font-weight:700;
+    letter-spacing:0.06em; text-transform:uppercase; border-radius:20px;
+  }
+  .status-waiting{background:rgba(185,139,78,0.18); color:var(--brass-dark);}
+  .status-progress{background:rgba(138,154,133,0.25); color:#4d5c49;}
+  .status-done{background:rgba(43,26,47,0.10); color:var(--ink-soft);}
+  .status-cancelled{background:rgba(180,86,74,0.15); color:var(--danger);}
+
+  /* ===== Cards / grids ===== */
+  .grid{display:grid; gap:18px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--white); border:1px solid rgba(43,26,47,0.10); border-radius:4px; padding:22px;
+  }
+  .cat-block{margin-bottom:34px;}
+  .cat-title{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--brass-dark); border-bottom:1px solid rgba(185,139,78,0.4); padding-bottom:8px; margin-bottom:14px;
+  }
+  .svc-row, .price-row{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:14px 0; border-bottom:1px solid rgba(43,26,47,0.08);
+  }
+  .svc-row:last-child, .price-row:last-child{border-bottom:none;}
+  .svc-name{font-weight:700; color:var(--ink);}
+  .svc-meta{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+  .svc-price{font-family:var(--font-mono); font-weight:600; white-space:nowrap;}
+
+  .promo-card{
+    background:linear-gradient(160deg, var(--ink) 0%, var(--ink-soft) 100%); color:var(--ivory);
+    border-radius:6px; padding:24px; position:relative; overflow:hidden;
+  }
+  .promo-card .tag{
+    display:inline-block; background:var(--brass); color:var(--white); font-size:11px; font-weight:700;
+    letter-spacing:0.05em; text-transform:uppercase; padding:4px 10px; border-radius:20px; margin-bottom:12px;
+  }
+  .promo-card h3{color:var(--ivory); font-size:19px;}
+  .promo-card p{color:rgba(247,241,232,0.78); font-size:13.5px; margin-top:8px;}
+  .promo-card .valid{font-family:var(--font-mono); font-size:11px; color:var(--rose); margin-top:14px; display:block;}
+
+  .prod-card{display:flex; flex-direction:column; height:100%;}
+  .prod-thumb{
+    height:110px; border-radius:3px; background:var(--ivory-dim); display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:13px; color:var(--brass-dark); margin-bottom:14px; text-align:center; padding:8px;
+  }
+  .prod-card h4{font-size:15.5px;}
+  .prod-card .desc{font-size:12.5px; color:var(--ink-soft); margin:6px 0 14px; flex-grow:1;}
+  .prod-foot{display:flex; align-items:center; justify-content:space-between;}
+  .qty-ctrl{display:flex; align-items:center; border:1px solid rgba(43,26,47,0.2); border-radius:20px;}
+  .qty-ctrl button{background:none; border:none; width:26px; height:26px; font-size:15px; font-weight:700; color:var(--ink);}
+  .qty-ctrl span{font-family:var(--font-mono); font-size:13px; width:20px; text-align:center;}
+
+  .staff-card{border:2px solid rgba(43,26,47,0.1); border-radius:4px; padding:18px; cursor:pointer; text-align:center; transition:border-color .15s;}
+  .staff-card:hover{border-color:var(--brass);}
+  .staff-card.selected{border-color:var(--ink); background:rgba(185,139,78,0.08);}
+  .staff-avatar{
+    width:52px; height:52px; border-radius:50%; background:var(--ink); color:var(--ivory);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:19px;
+    margin:0 auto 10px;
+  }
+  .staff-card h4{font-size:14.5px;}
+  .staff-card .spec{font-size:11.5px; color:var(--ink-soft); margin-top:3px;}
+
+  /* ===== Wizard / booking ===== */
+  .wizard-tabs{display:flex; gap:0; margin-bottom:34px; border-bottom:1px solid rgba(43,26,47,0.15); overflow-x:auto;}
+  .wizard-tabs .wt{
+    flex:1; min-width:110px; text-align:center; padding:12px 6px; font-size:11.5px; font-weight:700;
+    color:var(--ink-soft); border-bottom:3px solid transparent; white-space:nowrap;
+  }
+  .wizard-tabs .wt .n{
+    display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%;
+    background:rgba(43,26,47,0.12); font-family:var(--font-mono); font-size:11px; margin-right:6px;
+  }
+  .wizard-tabs .wt.active{color:var(--ink); border-bottom-color:var(--brass);}
+  .wizard-tabs .wt.active .n{background:var(--ink); color:var(--ivory);}
+  .wizard-tabs .wt.done .n{background:var(--sage); color:var(--white);}
+  .wstep{display:none;}
+  .wstep.active{display:block;}
+
+  .select-row{
+    display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 16px;
+    border:1px solid rgba(43,26,47,0.14); border-radius:4px; margin-bottom:10px; cursor:pointer;
+  }
+  .select-row.selected{border-color:var(--ink); background:rgba(185,139,78,0.08);}
+  .select-row .chk{
+    width:18px; height:18px; border:2px solid var(--ink-soft); border-radius:3px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--ivory);
+  }
+  .select-row.selected .chk{background:var(--ink); border-color:var(--ink);}
+
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.04em;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border:1px solid rgba(43,26,47,0.25); border-radius:3px; font-family:var(--font-body);
+    font-size:14.5px; background:var(--white); color:var(--ink);
+  }
+  .field textarea{resize:vertical; min-height:80px;}
+
+  .slot-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px;}
+  .slot{
+    padding:10px 4px; text-align:center; border:1px solid rgba(43,26,47,0.2); border-radius:3px; font-family:var(--font-mono);
+    font-size:13px; background:var(--white);
+  }
+  .slot.selected{background:var(--ink); color:var(--ivory); border-color:var(--ink);}
+  .slot.taken{background:rgba(180,86,74,0.08); color:var(--danger); border-style:dashed; cursor:not-allowed;}
+
+  .summary-box{background:var(--white); border:1px solid rgba(43,26,47,0.14); border-radius:4px; padding:22px;}
+  .summary-line{display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-bottom:1px dashed rgba(43,26,47,0.15);}
+  .summary-line.total{border-bottom:none; padding-top:14px; font-weight:800; font-size:17px; color:var(--ink);}
+  .tip-options{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .tip-btn{padding:9px 14px; border:1px solid rgba(43,26,47,0.25); border-radius:20px; background:var(--white); font-family:var(--font-mono); font-size:13px;}
+  .tip-btn.selected{background:var(--ink); color:var(--ivory); border-color:var(--ink);}
+  .pay-method{border:1px solid rgba(43,26,47,0.16); border-radius:4px; padding:14px 16px; margin-bottom:10px; cursor:pointer;}
+  .pay-method.selected{border-color:var(--ink); background:rgba(185,139,78,0.08);}
+  .pay-info{font-size:12.5px; color:var(--ink-soft); margin-top:8px; display:none;}
+  .pay-method.selected .pay-info{display:block;}
+  .qris-box{width:120px; height:120px; border:2px dashed rgba(43,26,47,0.3); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:10px; text-align:center; color:var(--ink-soft); margin-top:8px;}
+
+  .wizard-nav{display:flex; justify-content:space-between; margin-top:28px;}
+
+  .queue-search{display:flex; gap:10px; max-width:480px; margin-bottom:32px;}
+  .queue-search input{flex:1;}
+  .queue-results .ticket{margin-bottom:16px; max-width:420px;}
+  .empty-state{
+    border:1px dashed rgba(43,26,47,0.3); border-radius:4px; padding:36px 24px; text-align:center; color:var(--ink-soft);
+  }
+
+  .admin-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .admin-table th{
+    text-align:left; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--ink-soft); border-bottom:2px solid var(--ink); padding:8px 10px;
+  }
+  .admin-table td{padding:10px; border-bottom:1px solid rgba(43,26,47,0.1); vertical-align:top;}
+  .admin-table select{padding:6px 8px; font-size:12.5px; border:1px solid rgba(43,26,47,0.25); border-radius:3px;}
+
+  .badge-note{
+    background:rgba(138,154,133,0.15); border:1px solid rgba(138,154,133,0.4); color:#4d5c49; border-radius:4px;
+    padding:12px 16px; font-size:13px; margin-bottom:24px;
+  }
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+    background:var(--ink); color:var(--ivory); padding:14px 22px; border-radius:4px; font-size:13.5px; z-index:1000;
+    transition:opacity .25s ease, transform .25s ease; pointer-events:none; max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  footer{border-top:1px solid rgba(43,26,47,0.15); margin-top:40px;}
+  .footer-inner{max-width:1180px; margin:0 auto; padding:36px 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px;}
+  .footer-inner .fcol{font-size:13px; color:var(--ink-soft);}
+  .footer-inner .fcol h5{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink); margin-bottom:8px;}
+  .admin-link{background:none; border:none; color:var(--ink-soft); font-size:11.5px; text-decoration:underline; padding:0;}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;}
+    .grid-3, .grid-4, .grid-2{grid-template-columns:1fr 1fr;}
+    .form-grid{grid-template-columns:1fr;}
+    .slot-grid{grid-template-columns:repeat(3,1fr);}
+    nav.tabs{display:none; width:100%; flex-direction:column; position:absolute; top:100%; left:0; background:var(--ivory); border-bottom:1px solid rgba(43,26,47,0.12); padding:8px 24px;}
+    nav.tabs.open{display:flex;}
+    .nav-toggle{display:inline-block;}
+    .header-inner{position:relative;}
+  }
+  @media (max-width:560px){
+    .grid-3, .grid-4, .grid-2{grid-template-columns:1fr;}
+    .slot-grid{grid-template-columns:repeat(2,1fr);}
+    .wizard-tabs .wt{min-width:88px; font-size:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">SASANA</span>
+      <span class="brand-tag">Salon &amp; Spa</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" onclick="toggleNav()">MENU</button>
+    <nav class="tabs" id="mainNav">
+      <button data-page="home" class="active" onclick="showPage('home')">Beranda</button>
+      <button data-page="services" onclick="showPage('services')">Layanan</button>
+      <button data-page="products" onclick="showPage('products')">Produk</button>
+      <button data-page="pricelist" onclick="showPage('pricelist')">Daftar Harga</button>
+      <button data-page="promo" onclick="showPage('promo')">Promo</button>
+      <button data-page="booking" onclick="showPage('booking')">Booking</button>
+      <button data-page="queue" onclick="showPage('queue')">Cek Antrian</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Ruang Rawat Diri — Sejak Anda Merasa Layak</span>
+        <h1>Rambut rapi,<br>hati <em>tenang</em>,<br>antrian jelas.</h1>
+        <p class="lede">SASANA melayani potong rambut, perawatan wajah &amp; tubuh, nail art, hingga makeup — dengan sistem booking dan antrian digital supaya waktu Anda tidak terbuang di ruang tunggu.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="showPage('booking')">Booking Sekarang</button>
+          <button class="btn btn-outline" onclick="showPage('queue')">Cek Nomor Antrian</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num">18+</div><div class="lbl">Jenis Layanan</div></div>
+          <div><div class="num">4</div><div class="lbl">Terapis Ahli</div></div>
+          <div><div class="num">09–19</div><div class="lbl">Jam Operasional</div></div>
+        </div>
+      </div>
+      <div class="ticket">
+        <div class="tk-row">
+          <span class="tk-brand">SASANA</span>
+          <span class="tk-label">Tiket Antrian</span>
+        </div>
+        <div class="tk-divider"></div>
+        <div class="tk-num">A–07</div>
+        <div class="tk-sub">Contoh tampilan tiket booking Anda</div>
+        <span class="tk-status status-waiting">Menunggu Konfirmasi</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <span class="eyebrow">Kenapa Booking di SASANA</span>
+        <h2>Datang tepat waktu, tanpa tebak-tebakan antrian</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><h4>Pilih Terapis Favorit</h4><p style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;">Ingin ditangani terapis tertentu? Anda bisa memintanya langsung saat booking.</p></div>
+        <div class="card"><h4>Antrian Transparan</h4><p style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;">Cek posisi antrian Anda kapan saja lewat nomor booking atau nomor HP.</p></div>
+        <div class="card"><h4>Bayar Sesuai Kenyamanan</h4><p style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;">Transfer, QRIS, e-wallet, atau tunai — termasuk opsi tip untuk terapis.</p></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ LAYANAN ============ -->
+  <section id="page-services" class="page">
+    <div class="section-head">
+      <span class="eyebrow">Jasa</span>
+      <h2>Layanan Kami</h2>
+      <p>Semua layanan bisa langsung dipilih saat booking. Durasi bersifat perkiraan.</p>
+    </div>
+    <div id="servicesList"></div>
+  </section>
+
+  <!-- ============ PRODUK ============ -->
+  <section id="page-products" class="page">
+    <div class="section-head">
+      <span class="eyebrow">Retail</span>
+      <h2>Produk Perawatan</h2>
+      <p>Produk bisa ditambahkan ke keranjang saat proses booking, atau dicatat untuk dibeli di kasir.</p>
+    </div>
+    <div class="grid grid-4" id="productsGrid"></div>
+  </section>
+
+  <!-- ============ HARGA ============ -->
+  <section id="page-pricelist" class="page">
+    <div class="section-head">
+      <span class="eyebrow">Transparan</span>
+      <h2>Daftar Harga Lengkap</h2>
+      <p>Gabungan seluruh jasa dan produk kami.</p>
+    </div>
+    <div id="priceListContent"></div>
+  </section>
+
+  <!-- ============ PROMO ============ -->
+  <section id="page-promo" class="page">
+    <div class="section-head">
+      <span class="eyebrow">Sedang Berlangsung</span>
+      <h2>Promo &amp; Paket Hemat</h2>
+      <p>Tunjukkan kode promo saat pembayaran di langkah booking terakhir.</p>
+    </div>
+    <div class="grid grid-2" id="promoGrid"></div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section id="page-booking" class="page">
+    <div class="section-head">
+      <span class="eyebrow">Buat Janji</span>
+      <h2>Booking Layanan</h2>
+    </div>
+
+    <div class="wizard-tabs" id="wizardTabs">
+      <div class="wt active" data-step="1"><span class="n">1</span>Layanan</div>
+      <div class="wt" data-step="2"><span class="n">2</span>Produk</div>
+      <div class="wt" data-step="3"><span class="n">3</span>Terapis</div>
+      <div class="wt" data-step="4"><span class="n">4</span>Jadwal</div>
+      <div class="wt" data-step="5"><span class="n">5</span>Data Diri</div>
+      <div class="wt" data-step="6"><span class="n">6</span>Bayar</div>
+    </div>
+
+    <!-- Step 1: Layanan -->
+    <div class="wstep active" id="wstep-1">
+      <h3 style="font-size:18px;margin-bottom:14px;">Pilih satu atau lebih layanan</h3>
+      <div id="bookingServiceList"></div>
+      <div class="wizard-nav">
+        <span></span>
+        <button class="btn btn-primary" onclick="nextStep()">Lanjut →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Produk tambahan -->
+    <div class="wstep" id="wstep-2">
+      <h3 style="font-size:18px;margin-bottom:14px;">Tambah produk (opsional)</h3>
+      <div class="grid grid-4" id="bookingProductGrid"></div>
+      <div class="wizard-nav">
+        <button class="btn btn-outline" onclick="prevStep()">← Kembali</button>
+        <button class="btn btn-primary" onclick="nextStep()">Lanjut →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Terapis -->
+    <div class="wstep" id="wstep-3">
+      <h3 style="font-size:18px;margin-bottom:14px;">Ingin ditangani siapa?</h3>
+      <div class="grid grid-4" id="staffGrid"></div>
+      <div class="wizard-nav">
+        <button class="btn btn-outline" onclick="prevStep()">← Kembali</button>
+        <button class="btn btn-primary" onclick="nextStep()">Lanjut →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Jadwal -->
+    <div class="wstep" id="wstep-4">
+      <h3 style="font-size:18px;margin-bottom:14px;">Pilih tanggal &amp; jam</h3>
+      <div class="field" style="max-width:260px;">
+        <label>Tanggal</label>
+        <input type="date" id="bookingDate" onchange="renderSlots()">
+      </div>
+      <div class="field">
+        <label>Jam Tersedia</label>
+        <div class="slot-grid" id="slotGrid"></div>
+      </div>
+      <div class="wizard-nav">
+        <button class="btn btn-outline" onclick="prevStep()">← Kembali</button>
+        <button class="btn btn-primary" onclick="nextStep()">Lanjut →</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Data diri -->
+    <div class="wstep" id="wstep-5">
+      <h3 style="font-size:18px;margin-bottom:14px;">Data Diri</h3>
+      <div class="form-grid">
+        <div class="field"><label>Nama Lengkap</label><input type="text" id="custName" placeholder="Nama Anda"></div>
+        <div class="field"><label>No. WhatsApp / HP</label><input type="tel" id="custPhone" placeholder="08xxxxxxxxxx"></div>
+      </div>
+      <div class="field"><label>Catatan Tambahan (opsional)</label><textarea id="custNote" placeholder="Contoh: alergi produk tertentu, request warna, dsb."></textarea></div>
+      <div class="wizard-nav">
+        <button class="btn btn-outline" onclick="prevStep()">← Kembali</button>
+        <button class="btn btn-primary" onclick="nextStep()">Lanjut →</button>
+      </div>
+    </div>
+
+    <!-- Step 6: Ringkasan & Bayar -->
+    <div class="wstep" id="wstep-6">
+      <h3 style="font-size:18px;margin-bottom:14px;">Ringkasan &amp; Pembayaran</h3>
+      <div class="grid grid-2" style="align-items:start;">
+        <div>
+          <div class="summary-box" id="summaryBox"></div>
+
+          <div class="field" style="margin-top:22px;">
+            <label>Tip untuk Terapis (opsional)</label>
+            <div class="tip-options" id="tipOptions">
+              <button class="tip-btn selected" data-tip="0" onclick="setTip(0,this)">Rp 0</button>
+              <button class="tip-btn" data-tip="10000" onclick="setTip(10000,this)">Rp 10rb</button>
+              <button class="tip-btn" data-tip="20000" onclick="setTip(20000,this)">Rp 20rb</button>
+              <button class="tip-btn" data-tip="50000" onclick="setTip(50000,this)">Rp 50rb</button>
+            </div>
+            <input type="number" id="tipCustom" placeholder="Nominal lain (Rp)" style="margin-top:8px;width:100%;padding:10px 12px;border:1px solid rgba(43,26,47,0.25);border-radius:3px;" oninput="setCustomTip(this.value)">
+          </div>
+        </div>
+
+        <div>
+          <div class="pay-method selected" data-method="transfer" onclick="selectPayment('transfer', this)">
+            <strong>Transfer Bank</strong>
+            <div class="pay-info">Transfer ke rekening BCA 123-456-7890 a.n. SASANA Salon. Konfirmasi otomatis setelah booking dibuat (simulasi).</div>
+          </div>
+          <div class="pay-method" data-method="qris" onclick="selectPayment('qris', this)">
+            <strong>QRIS</strong>
+            <div class="pay-info">Pindai kode QRIS berikut saat check-in di lokasi.<div class="qris-box">QRIS<br>(contoh tampilan)</div></div>
+          </div>
+          <div class="pay-method" data-method="ewallet" onclick="selectPayment('ewallet', this)">
+            <strong>E-Wallet (GoPay / OVO / DANA)</strong>
+            <div class="pay-info">Kirim ke nomor 0812-3456-7890 a.n. SASANA Salon, lalu tunjukkan bukti saat check-in.</div>
+          </div>
+          <div class="pay-method" data-method="cash" onclick="selectPayment('cash', this)">
+            <strong>Tunai di Tempat</strong>
+            <div class="pay-info">Bayar langsung di kasir setelah layanan selesai, termasuk tip bila ada.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-nav">
+        <button class="btn btn-outline" onclick="prevStep()">← Kembali</button>
+        <button class="btn btn-gold" onclick="submitBooking()" id="submitBtn">Konfirmasi Booking</button>
+      </div>
+    </div>
+
+    <!-- Step 7: Konfirmasi -->
+    <div class="wstep" id="wstep-7">
+      <div class="badge-note">Booking berhasil dibuat. Simpan nomor booking Anda untuk cek antrian.</div>
+      <div class="ticket" style="max-width:420px;" id="confirmTicket"></div>
+      <div class="wizard-nav">
+        <span></span>
+        <button class="btn btn-primary" onclick="resetBooking()">Buat Booking Baru</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CEK ANTRIAN ============ -->
+  <section id="page-queue" class="page">
+    <div class="section-head">
+      <span class="eyebrow">Status Real-time</span>
+      <h2>Cek Antrian Booking</h2>
+      <p>Masukkan nomor booking atau nomor HP yang Anda gunakan saat booking.</p>
+    </div>
+    <div class="queue-search">
+      <input type="text" id="queueSearchInput" placeholder="Contoh: BK1A2B3C4 atau 0812xxxxxxx">
+      <button class="btn btn-primary" onclick="searchQueue()">Cari</button>
+    </div>
+    <div class="queue-results" id="queueResults">
+      <div class="empty-state">Masukkan nomor booking atau nomor HP di atas untuk melihat status antrian Anda.</div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN (demo) ============ -->
+  <section id="page-admin" class="page">
+    <div class="section-head">
+      <span class="eyebrow">Internal — Demo</span>
+      <h2>Panel Kelola Antrian</h2>
+      <p>Panel sederhana untuk mensimulasikan petugas salon memperbarui status booking. Pada implementasi produksi, halaman ini harus diamankan dengan login &amp; backend sesungguhnya.</p>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="loadAdminTable()" style="margin-bottom:16px;">Muat Ulang Data</button>
+    <div style="overflow-x:auto;">
+      <table class="admin-table">
+        <thead><tr><th>Booking</th><th>Nama / HP</th><th>Layanan</th><th>Jadwal</th><th>Terapis</th><th>Total</th><th>Status</th><th>Bayar</th></tr></thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fcol">
+      <h5>SASANA Salon &amp; Spa</h5>
+      Jl. Contoh Alamat No. 10<br>Makassar, Sulawesi Selatan<br>Buka 09.00–19.00 setiap hari
+    </div>
+    <div class="fcol">
+      <h5>Kontak</h5>
+      WhatsApp: 0812-3456-7890<br>Instagram: @sasana.salon
+    </div>
+    <div class="fcol">
+      <h5>Prototipe</h5>
+      Situs ini adalah contoh fungsional.<br>
+      <button class="admin-link" onclick="openAdmin()">Masuk sebagai Admin</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================= DATA ======================= */
+const SERVICES = [
+  {id:'r1', cat:'Rambut', name:'Potong Rambut Wanita', dur:45, price:75000},
+  {id:'r2', cat:'Rambut', name:'Potong Rambut Pria', dur:30, price:50000},
+  {id:'r3', cat:'Rambut', name:'Potong Rambut Anak', dur:30, price:45000},
+  {id:'r4', cat:'Rambut', name:'Creambath', dur:60, price:90000},
+  {id:'r5', cat:'Rambut', name:'Hair Spa', dur:60, price:120000},
+  {id:'r6', cat:'Rambut', name:'Smoothing / Rebonding', dur:180, price:450000},
+  {id:'r7', cat:'Rambut', name:'Coloring', dur:120, price:350000},
+  {id:'r8', cat:'Rambut', name:'Keratin Treatment', dur:150, price:500000},
+  {id:'w1', cat:'Perawatan Wajah', name:'Facial Basic', dur:45, price:100000},
+  {id:'w2', cat:'Perawatan Wajah', name:'Facial Detox Deep Cleansing', dur:60, price:150000},
+  {id:'w3', cat:'Perawatan Wajah', name:'Facial Brightening', dur:60, price:175000},
+  {id:'t1', cat:'Perawatan Tubuh', name:'Full Body Massage', dur:60, price:150000},
+  {id:'t2', cat:'Perawatan Tubuh', name:'Body Scrub & Massage', dur:90, price:220000},
+  {id:'n1', cat:'Nail Art', name:'Manicure', dur:30, price:60000},
+  {id:'n2', cat:'Nail Art', name:'Pedicure', dur:45, price:75000},
+  {id:'n3', cat:'Nail Art', name:'Nail Art per Jari', dur:10, price:15000},
+  {id:'m1', cat:'Makeup', name:'Makeup Natural / Harian', dur:45, price:150000},
+  {id:'m2', cat:'Makeup', name:'Makeup Pesta / Wisuda', dur:90, price:350000},
+];
+
+const PRODUCTS = [
+  {id:'p1', name:'Shampoo Herbal 250ml', price:65000, desc:'Membersihkan lembut, cocok pemakaian harian.'},
+  {id:'p2', name:'Conditioner Repair 250ml', price:65000, desc:'Melembutkan & memperbaiki rambut kering.'},
+  {id:'p3', name:'Hair Serum Anti Frizz 50ml', price:95000, desc:'Mengendalikan rambut mengembang.'},
+  {id:'p4', name:'Hair Mask Nutrisi 200ml', price:85000, desc:'Nutrisi intensif mingguan.'},
+  {id:'p5', name:'Body Lotion Aromatherapy 200ml', price:70000, desc:'Melembapkan dengan aroma menenangkan.'},
+  {id:'p6', name:'Lip Tint Matte', price:55000, desc:'Warna tahan lama, ringan di bibir.'},
+];
+
+const STAFF = [
+  {id:'st0', name:'Siapa Saja Tersedia', spec:'Dijadwalkan otomatis', initial:'?'},
+  {id:'st1', name:'Kak Rani', spec:'Coloring & Styling', initial:'R'},
+  {id:'st2', name:'Kak Dimas', spec:'Barber & Potong Pria', initial:'D'},
+  {id:'st3', name:'Kak Sinta', spec:'Perawatan Wajah', initial:'S'},
+  {id:'st4', name:'Kak Bunga', spec:'Nail Art & Makeup', initial:'B'},
+];
+
+const PROMOS = [
+  {title:'Diskon 20% Selasa–Kamis', desc:'Berlaku untuk semua layanan rambut di luar jam sibuk.', code:'TENGAHMINGGU20', valid:'Berlaku s/d akhir bulan'},
+  {title:'Paket Hemat Facial + Massage', desc:'Booking keduanya sekaligus, hemat 15% dari total.', code:'RELAKS15', valid:'Syarat & ketentuan berlaku'},
+  {title:'Gratis Hair Serum', desc:'Untuk setiap booking Coloring atau Smoothing.', code:'GRATISERUM', valid:'Selama persediaan produk ada'},
+  {title:'Member Card', desc:'Booking ke-6 gratis Potong Rambut Wanita/Pria.', code:'-', valid:'Tanyakan ke kasir untuk mendaftar'},
+];
+
+const TIME_SLOTS = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+
+/* ======================= STATE ======================= */
+let allBookings = [];
+let booking = {
+  services:[], products:{}, staffId:'st0', staffName:'Siapa Saja Tersedia',
+  date:'', time:'', name:'', phone:'', note:'', tip:0, paymentMethod:'transfer'
+};
+let currentStep = 1;
+
+/* ======================= INIT / NAV ======================= */
+function toggleNav(){ document.getElementById('mainNav').classList.toggle('open'); }
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
+  document.getElementById('mainNav').classList.remove('open');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id==='queue'){ /* no-op, wait for search */ }
+}
+
+function openAdmin(){
+  const pin = prompt('Masukkan PIN admin (demo): ');
+  if(pin === '1234'){
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-admin').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    loadAdminTable();
+  } else if(pin !== null){
+    showToast('PIN salah.');
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+function formatRp(n){
+  return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+
+/* ======================= STORAGE ======================= */
+async function loadBookings(){
+  try{
+    const res = await window.storage.get('salon-bookings', true);
+    allBookings = res && res.value ? JSON.parse(res.value) : [];
+  }catch(e){
+    allBookings = [];
+  }
+  return allBookings;
+}
+
+async function saveBookings(){
+  try{
+    const res = await window.storage.set('salon-bookings', JSON.stringify(allBookings), true);
+    return !!res;
+  }catch(e){
+    console.error('Gagal menyimpan booking', e);
+    return false;
+  }
+}
+
+/* ======================= RENDER: SERVICES PAGE ======================= */
+function groupByCat(list){
+  const map = {};
+  list.forEach(s=>{ (map[s.cat] = map[s.cat]||[]).push(s); });
+  return map;
+}
+
+function renderServicesPage(){
+  const grouped = groupByCat(SERVICES);
+  let html = '';
+  Object.keys(grouped).forEach(cat=>{
+    html += `<div class="cat-block"><div class="cat-title">${cat}</div>`;
+    grouped[cat].forEach(s=>{
+      html += `<div class="svc-row">
+        <div><div class="svc-name">${s.name}</div><div class="svc-meta">${s.dur} menit</div></div>
+        <div class="svc-price">${formatRp(s.price)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('servicesList').innerHTML = html;
+}
+
+/* ======================= RENDER: PRODUCTS PAGE ======================= */
+function renderProductsPage(){
+  let html = '';
+  PRODUCTS.forEach(p=>{
+    html += `<div class="card prod-card">
+      <div class="prod-thumb">${p.name}</div>
+      <h4>${p.name}</h4>
+      <div class="desc">${p.desc}</div>
+      <div class="prod-foot"><span class="svc-price">${formatRp(p.price)}</span></div>
+    </div>`;
+  });
+  document.getElementById('productsGrid').innerHTML = html;
+}
+
+/* ======================= RENDER: PRICE LIST PAGE ======================= */
+function renderPriceListPage(){
+  let html = '<div class="cat-block"><div class="cat-title">Layanan</div>';
+  SERVICES.forEach(s=>{
+    html += `<div class="price-row"><span>${s.name} <span style="color:var(--ink-soft);font-size:12px;">(${s.dur} mnt)</span></span><span class="svc-price">${formatRp(s.price)}</span></div>`;
+  });
+  html += '</div><div class="cat-block"><div class="cat-title">Produk</div>';
+  PRODUCTS.forEach(p=>{
+    html += `<div class="price-row"><span>${p.name}</span><span class="svc-price">${formatRp(p.price)}</span></div>`;
+  });
+  html += '</div>';
+  document.getElementById('priceListContent').innerHTML = html;
+}
+
+/* ======================= RENDER: PROMO PAGE ======================= */
+function renderPromoPage(){
+  let html = '';
+  PROMOS.forEach(p=>{
+    html += `<div class="promo-card">
+      <span class="tag">Promo</span>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <span class="valid">${p.code !== '-' ? 'Kode: '+p.code+' · ' : ''}${p.valid}</span>
+    </div>`;
+  });
+  document.getElementById('promoGrid').innerHTML = html;
+}
+
+/* ======================= BOOKING WIZARD ======================= */
+function renderBookingServiceList(){
+  const grouped = groupByCat(SERVICES);
+  let html = '';
+  Object.keys(grouped).forEach(cat=>{
+    html += `<div class="cat-block"><div class="cat-title">${cat}</div>`;
+    grouped[cat].forEach(s=>{
+      const sel = booking.services.includes(s.id);
+      html += `<div class="select-row ${sel?'selected':''}" onclick="toggleService('${s.id}')">
+        <div><div class="svc-name">${s.name}</div><div class="svc-meta">${s.dur} menit</div></div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span class="svc-price">${formatRp(s.price)}</span>
+          <span class="chk">${sel?'✓':''}</span>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('bookingServiceList').innerHTML = html;
+}
+
+function toggleService(id){
+  const i = booking.services.indexOf(id);
+  if(i>-1) booking.services.splice(i,1); else booking.services.push(id);
+  renderBookingServiceList();
+}
+
+function renderBookingProductGrid(){
+  let html = '';
+  PRODUCTS.forEach(p=>{
+    const qty = booking.products[p.id] || 0;
+    html += `<div class="card prod-card">
+      <div class="prod-thumb">${p.name}</div>
+      <h4>${p.name}</h4>
+      <div class="desc">${p.desc}</div>
+      <div class="prod-foot">
+        <span class="svc-price">${formatRp(p.price)}</span>
+        <div class="qty-ctrl">
+          <button onclick="changeQty('${p.id}',-1)">−</button>
+          <span>${qty}</span>
+          <button onclick="changeQty('${p.id}',1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('bookingProductGrid').innerHTML = html;
+}
+
+function changeQty(id, delta){
+  const cur = booking.products[id] || 0;
+  const next = Math.max(0, cur+delta);
+  if(next===0) delete booking.products[id]; else booking.products[id] = next;
+  renderBookingProductGrid();
+}
+
+function renderStaffGrid(){
+  let html = '';
+  STAFF.forEach(s=>{
+    const sel = booking.staffId === s.id;
+    html += `<div class="staff-card ${sel?'selected':''}" onclick="selectStaff('${s.id}','${s.name.replace(/'/g,"\\'")}')">
+      <div class="staff-avatar">${s.initial}</div>
+      <h4>${s.name}</h4>
+      <div class="spec">${s.spec}</div>
+    </div>`;
+  });
+  document.getElementById('staffGrid').innerHTML = html;
+}
+
+function selectStaff(id, name){
+  booking.staffId = id; booking.staffName = name;
+  renderStaffGrid();
+}
+
+function renderSlots(){
+  const dateVal = document.getElementById('bookingDate').value;
+  booking.date = dateVal;
+  const grid = document.getElementById('slotGrid');
+  if(!dateVal){ grid.innerHTML = '<p style="color:var(--ink-soft);font-size:13px;">Pilih tanggal terlebih dahulu.</p>'; return; }
+  let html = '';
+  TIME_SLOTS.forEach(t=>{
+    const taken = booking.staffId !== 'st0' && allBookings.some(b=>
+      b.date===dateVal && b.time===t && b.staffId===booking.staffId && b.status!=='Dibatalkan'
+    );
+    const sel = booking.time === t && !taken;
+    html += `<div class="slot ${sel?'selected':''} ${taken?'taken':''}" ${taken?'':`onclick="selectSlot('${t}')"`}>${t}${taken?'<br><span style=\"font-size:9px;\">terisi</span>':''}</div>`;
+  });
+  grid.innerHTML = html;
+}
+
+function selectSlot(t){
+  booking.time = t;
+  renderSlots();
+}
+
+function goToStep(n){
+  currentStep = n;
+  document.querySelectorAll('.wstep').forEach(s=>s.classList.remove('active'));
+  document.getElementById('wstep-'+n).classList.add('active');
+  document.querySelectorAll('.wizard-tabs .wt').forEach(t=>{
+    const step = parseInt(t.dataset.step);
+    t.classList.toggle('active', step===n);
+    t.classList.toggle('done', step<n);
+  });
+  if(n===1) renderBookingServiceList();
+  if(n===2) renderBookingProductGrid();
+  if(n===3) renderStaffGrid();
+  if(n===4) renderSlots();
+  if(n===6) renderSummary();
+  window.scrollTo({top: document.getElementById('page-booking').offsetTop - 90, behavior:'smooth'});
+}
+
+function nextStep(){
+  if(currentStep===1 && booking.services.length===0){ showToast('Pilih minimal satu layanan.'); return; }
+  if(currentStep===4 && (!booking.date || !booking.time)){ showToast('Pilih tanggal dan jam.'); return; }
+  if(currentStep===5){
+    booking.name = document.getElementById('custName').value.trim();
+    booking.phone = document.getElementById('custPhone').value.trim();
+    booking.note = document.getElementById('custNote').value.trim();
+    if(!booking.name || !booking.phone){ showToast('Isi nama dan nomor HP.'); return; }
+  }
+  if(currentStep < 6) goToStep(currentStep+1);
+}
+function prevStep(){ if(currentStep>1) goToStep(currentStep-1); }
+
+function calcSubtotal(){
+  let total = 0;
+  booking.services.forEach(id=>{ const s = SERVICES.find(x=>x.id===id); if(s) total += s.price; });
+  Object.keys(booking.products).forEach(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    if(p) total += p.price * booking.products[id];
+  });
+  return total;
+}
+
+function renderSummary(){
+  const subtotal = calcSubtotal();
+  const total = subtotal + booking.tip;
+  let html = '';
+  booking.services.forEach(id=>{
+    const s = SERVICES.find(x=>x.id===id);
+    if(s) html += `<div class="summary-line"><span>${s.name}</span><span>${formatRp(s.price)}</span></div>`;
+  });
+  Object.keys(booking.products).forEach(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    if(p) html += `<div class="summary-line"><span>${p.name} × ${booking.products[id]}</span><span>${formatRp(p.price*booking.products[id])}</span></div>`;
+  });
+  html += `<div class="summary-line"><span>Terapis</span><span>${booking.staffName}</span></div>`;
+  html += `<div class="summary-line"><span>Jadwal</span><span>${booking.date || '-'} · ${booking.time || '-'}</span></div>`;
+  html += `<div class="summary-line"><span>Subtotal</span><span>${formatRp(subtotal)}</span></div>`;
+  html += `<div class="summary-line"><span>Tip</span><span id="tipLine">${formatRp(booking.tip)}</span></div>`;
+  html += `<div class="summary-line total"><span>Total</span><span id="totalLine">${formatRp(total)}</span></div>`;
+  document.getElementById('summaryBox').innerHTML = html;
+}
+
+function setTip(val, el){
+  booking.tip = val;
+  document.querySelectorAll('.tip-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('tipCustom').value = '';
+  renderSummary();
+}
+function setCustomTip(val){
+  const n = parseInt(val) || 0;
+  booking.tip = n;
+  document.querySelectorAll('.tip-btn').forEach(b=>b.classList.remove('selected'));
+  renderSummary();
+}
+
+function selectPayment(method, el){
+  booking.paymentMethod = method;
+  document.querySelectorAll('.pay-method').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function genBookingId(){
+  return 'BK' + Date.now().toString(36).toUpperCase();
+}
+
+async function submitBooking(){
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Memproses...';
+
+  await loadBookings();
+  const subtotal = calcSubtotal();
+  const total = subtotal + booking.tip;
+  const queuePos = allBookings.filter(b=> b.date===booking.date && b.status!=='Dibatalkan' && b.status!=='Selesai').length + 1;
+
+  const record = {
+    id: genBookingId(),
+    createdAt: new Date().toISOString(),
+    services: booking.services.map(id=>{ const s=SERVICES.find(x=>x.id===id); return {id, name:s.name, price:s.price}; }),
+    products: Object.keys(booking.products).map(id=>{ const p=PRODUCTS.find(x=>x.id===id); return {id, name:p.name, price:p.price, qty:booking.products[id]}; }),
+    staffId: booking.staffId,
+    staffName: booking.staffName,
+    date: booking.date,
+    time: booking.time,
+    name: booking.name,
+    phone: booking.phone,
+    note: booking.note,
+    subtotal, tip: booking.tip, total,
+    paymentMethod: booking.paymentMethod,
+    paymentStatus: booking.paymentMethod==='cash' ? 'Bayar di Tempat' : 'Menunggu Pembayaran',
+    status: 'Menunggu',
+    queueNumber: queuePos
+  };
+
+  allBookings.push(record);
+  const ok = await saveBookings();
+  btn.disabled = false; btn.textContent = 'Konfirmasi Booking';
+
+  if(!ok){ showToast('Gagal menyimpan booking, coba lagi.'); return; }
+
+  renderConfirmTicket(record);
+  goToStep(7);
+}
+
+function renderConfirmTicket(record){
+  document.getElementById('confirmTicket').innerHTML = `
+    <div class="tk-row"><span class="tk-brand">SASANA</span><span class="tk-label">No. Booking</span></div>
+    <div class="tk-divider"></div>
+    <div class="tk-num mono" style="font-size:22px;">${record.id}</div>
+    <div class="tk-sub">Antrian ke-${record.queueNumber} pada ${record.date} · ${record.time}</div>
+    <div class="tk-sub">${record.name} · ${record.phone}</div>
+    <div class="tk-sub">Terapis: ${record.staffName}</div>
+    <div class="tk-sub">Total: ${formatRp(record.total)} (${record.paymentMethod})</div>
+    <span class="tk-status status-waiting">${record.status}</span>
+  `;
+}
+
+function resetBooking(){
+  booking = {services:[], products:{}, staffId:'st0', staffName:'Siapa Saja Tersedia', date:'', time:'', name:'', phone:'', note:'', tip:0, paymentMethod:'transfer'};
+  document.getElementById('custName').value='';
+  document.getElementById('custPhone').value='';
+  document.getElementById('custNote').value='';
+  document.getElementById('bookingDate').value='';
+  document.getElementById('tipCustom').value='';
+  goToStep(1);
+}
+
+/* ======================= CEK ANTRIAN ======================= */
+async function searchQueue(){
+  const q = document.getElementById('queueSearchInput').value.trim().toLowerCase();
+  const resultsEl = document.getElementById('queueResults');
+  if(!q){ showToast('Masukkan nomor booking atau HP.'); return; }
+  resultsEl.innerHTML = '<div class="empty-state">Mencari...</div>';
+  await loadBookings();
+
+  const matches = allBookings.filter(b =>
+    b.id.toLowerCase() === q || b.phone.replace(/\D/g,'') === q.replace(/\D/g,'')
+  ).sort((a,b)=> new Date(b.createdAt) - new Date(a.createdAt));
+
+  if(matches.length===0){
+    resultsEl.innerHTML = '<div class="empty-state">Tidak ditemukan booking dengan data tersebut. Periksa kembali nomor booking / HP Anda.</div>';
+    return;
+  }
+
+  let html = '';
+  matches.forEach(b=>{
+    const aheadCount = allBookings.filter(x=>
+      x.date===b.date && x.status!=='Dibatalkan' && x.status!=='Selesai' &&
+      new Date(x.createdAt) < new Date(b.createdAt)
+    ).length;
+    const statusClass = b.status==='Menunggu' ? 'status-waiting' : b.status==='Sedang Dikerjakan' ? 'status-progress' : b.status==='Selesai' ? 'status-done' : 'status-cancelled';
+    html += `<div class="ticket">
+      <div class="tk-row"><span class="tk-brand">SASANA</span><span class="tk-label">${b.id}</span></div>
+      <div class="tk-divider"></div>
+      <div class="tk-num" style="font-size:32px;">Antrian ke-${b.queueNumber}</div>
+      <div class="tk-sub">${b.date} · ${b.time} · Terapis: ${b.staffName}</div>
+      <div class="tk-sub">${b.services.map(s=>s.name).join(', ')}</div>
+      <div class="tk-sub">Total: ${formatRp(b.total)} · Pembayaran: ${b.paymentStatus}</div>
+      ${b.status==='Menunggu' ? `<div class="tk-sub">${aheadCount} antrian di depan Anda</div>` : ''}
+      <span class="tk-status ${statusClass}">${b.status}</span>
+    </div>`;
+  });
+  resultsEl.innerHTML = html;
+}
+
+/* ======================= ADMIN ======================= */
+async function loadAdminTable(){
+  await loadBookings();
+  const tbody = document.getElementById('adminTableBody');
+  if(allBookings.length===0){
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--ink-soft);padding:20px;">Belum ada booking.</td></tr>';
+    return;
+  }
+  const sorted = [...allBookings].sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt));
+  tbody.innerHTML = sorted.map(b=>`
+    <tr>
+      <td class="mono">${b.id}</td>
+      <td>${b.name}<br><span style="color:var(--ink-soft);">${b.phone}</span></td>
+      <td>${b.services.map(s=>s.name).join(', ')}</td>
+      <td>${b.date}<br>${b.time}</td>
+      <td>${b.staffName}</td>
+      <td>${formatRp(b.total)}</td>
+      <td>
+        <select onchange="updateStatus('${b.id}', this.value)">
+          ${['Menunggu','Sedang Dikerjakan','Selesai','Dibatalkan'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <select onchange="updatePayment('${b.id}', this.value)">
+          ${['Menunggu Pembayaran','Lunas','Bayar di Tempat'].map(s=>`<option value="${s}" ${b.paymentStatus===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function updateStatus(id, status){
+  await loadBookings();
+  const b = allBookings.find(x=>x.id===id);
+  if(b){ b.status = status; await saveBookings(); showToast('Status diperbarui.'); }
+}
+async function updatePayment(id, status){
+  await loadBookings();
+  const b = allBookings.find(x=>x.id===id);
+  if(b){ b.paymentStatus = status; await saveBookings(); showToast('Status pembayaran diperbarui.'); }
+}
+
+/* ======================= INIT ======================= */
+(async function init(){
+  renderServicesPage();
+  renderProductsPage();
+  renderPriceListPage();
+  renderPromoPage();
+  renderBookingServiceList();
+
+  const dateInput = document.getElementById('bookingDate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+
+  await loadBookings();
+})();
+</script>
+</body>
+</html>
